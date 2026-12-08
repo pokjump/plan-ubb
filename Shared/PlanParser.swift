@@ -16,6 +16,7 @@ struct ParsedPage {
     }
 
     var groupName: String = ""
+    var breadcrumb: [String] = []
     var weekLabel: String?
     var yearStart: Int?
     var weeks: [WeekOption] = []
@@ -38,6 +39,10 @@ enum PlanParser {
             page.yearStart = Int(m[3])
         } else if let m = html.firstMatch(#"Plan zaj[^-<]*-\s*([^<,]*)"#) {
             page.groupName = m[1].trimmed
+        }
+
+        if let m = html.firstMatch(#"<div class=\"?title\"?[^>]*>\s*(Grupy\s*\\[^<]*?)\s*</div>"#) {
+            page.breadcrumb = m[1].htmlDecoded.components(separatedBy: "\\").map(\.trimmed).filter { !$0.isEmpty }
         }
 
         if let sel = html.firstMatch(#"<select id="wBWeek"[^>]*>(.*?)</select>"#) {

@@ -84,6 +84,9 @@ struct Schedule: Codable {
     var lessons: [Lesson]
     var fetchedAt: Date
     var loadedWeekIDs: Set<Int> = []
+    var breadcrumb: [String]? = nil
+
+    var groupInfo: GroupInfo { GroupInfo(code: groupName, breadcrumb: breadcrumb ?? []) }
 
     func lessons(on day: Date) -> [Lesson] {
         let cal = AppConfig.calendar

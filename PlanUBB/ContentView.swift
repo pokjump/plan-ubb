@@ -25,7 +25,7 @@ struct ContentView: View {
                 }
             }
         }
-        .navigationTitle(store.schedule?.groupName ?? "Plan UBB")
+        .navigationTitle(store.schedule?.groupInfo.title ?? "Plan UBB")
         .navigationSubtitle(subtitle)
         .toolbar { toolbar }
     }
@@ -34,6 +34,7 @@ struct ContentView: View {
         guard let w = store.selectedWeek else { return "" }
         var s = "Tydzień \(w.label)"
         if w.contains(store.now) { s += " (bieżący)" }
+        if let info = store.schedule?.groupInfo { s = "\(info.details) · \(s)" }
         return s
     }
 

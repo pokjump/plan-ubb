@@ -12,11 +12,14 @@
 		1D9D2CF597F55B81DA44EFA2 /* PlanUBBApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5C31392D7F0B2BC428EAAE3 /* PlanUBBApp.swift */; };
 		20E71044FF6C331B62DC8CAC /* PlanWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 06AB342140F71B2673ACF501 /* PlanWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		29C2029BD56941EC49A7EC6F /* ScheduleService.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE5E4E992608A37AEC9FAE7B /* ScheduleService.swift */; };
+		37CF63F1DE001DF94FDD08EB /* GroupTree.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38BFC9DBEC66BE55A333AF9F /* GroupTree.swift */; };
 		6BE6346236BB43B652C914DF /* ScheduleStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93D59BD5AAE25C1468228020 /* ScheduleStore.swift */; };
 		6C71F1D8F505166BF6E9A855 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3D21219AC677A86BDE14794 /* Models.swift */; };
 		7040D8904CF8DC7710F9169A /* PlanWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F95F27665ABACB8E110A4E9 /* PlanWidget.swift */; };
+		7091F893F1202F8AF88538CD /* GroupTree.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38BFC9DBEC66BE55A333AF9F /* GroupTree.swift */; };
 		7D01A666F2F7925FDD98606F /* MenuBarAndSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03D106DF9E456ADC9153597C /* MenuBarAndSettings.swift */; };
 		B31BAC7010B33B727A7FFA75 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79A5DBB8E0EB81943CC50CB3 /* ContentView.swift */; };
+		E9348EA4209B211D2351C641 /* GroupPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2EDE425A4E6399BF946138E2 /* GroupPicker.swift */; };
 		ED9FF175AF6E3CFF32C550F9 /* PlanParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = A59B351C56F83991CA64FF2F /* PlanParser.swift */; };
 		EDD23A57116860E6C287C164 /* ScheduleService.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE5E4E992608A37AEC9FAE7B /* ScheduleService.swift */; };
 		F25303C1241665B1AEB690BF /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3D21219AC677A86BDE14794 /* Models.swift */; };
@@ -50,6 +53,8 @@
 		03D106DF9E456ADC9153597C /* MenuBarAndSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarAndSettings.swift; sourceTree = "<group>"; };
 		06AB342140F71B2673ACF501 /* PlanWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = PlanWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		1F95F27665ABACB8E110A4E9 /* PlanWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanWidget.swift; sourceTree = "<group>"; };
+		2EDE425A4E6399BF946138E2 /* GroupPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GroupPicker.swift; sourceTree = "<group>"; };
+		38BFC9DBEC66BE55A333AF9F /* GroupTree.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GroupTree.swift; sourceTree = "<group>"; };
 		410FFB3E8065E3F8A34F67F7 /* PlanWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = PlanWidget.entitlements; sourceTree = "<group>"; };
 		60898F2F6220E6A2D8B6D6C9 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		79A5DBB8E0EB81943CC50CB3 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -80,6 +85,7 @@
 			children = (
 				DDE261DE1A76DAC0A4A2084A /* Assets.xcassets */,
 				79A5DBB8E0EB81943CC50CB3 /* ContentView.swift */,
+				2EDE425A4E6399BF946138E2 /* GroupPicker.swift */,
 				F84E45983527750EDD1A57DD /* Info.plist */,
 				03D106DF9E456ADC9153597C /* MenuBarAndSettings.swift */,
 				B5E5CC3DA55F40BA92D1E736 /* PlanUBB.entitlements */,
@@ -111,6 +117,7 @@
 		FD9564B80F80EECC0C9D8D9C /* Shared */ = {
 			isa = PBXGroup;
 			children = (
+				38BFC9DBEC66BE55A333AF9F /* GroupTree.swift */,
 				D3D21219AC677A86BDE14794 /* Models.swift */,
 				A59B351C56F83991CA64FF2F /* PlanParser.swift */,
 				EE5E4E992608A37AEC9FAE7B /* ScheduleService.swift */,
@@ -214,6 +221,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				B31BAC7010B33B727A7FFA75 /* ContentView.swift in Sources */,
+				E9348EA4209B211D2351C641 /* GroupPicker.swift in Sources */,
+				37CF63F1DE001DF94FDD08EB /* GroupTree.swift in Sources */,
 				7D01A666F2F7925FDD98606F /* MenuBarAndSettings.swift in Sources */,
 				6C71F1D8F505166BF6E9A855 /* Models.swift in Sources */,
 				0FF43479D9406F85AC2FDA29 /* PlanParser.swift in Sources */,
@@ -227,6 +236,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				7091F893F1202F8AF88538CD /* GroupTree.swift in Sources */,
 				F25303C1241665B1AEB690BF /* Models.swift in Sources */,
 				ED9FF175AF6E3CFF32C550F9 /* PlanParser.swift in Sources */,
 				7040D8904CF8DC7710F9169A /* PlanWidget.swift in Sources */,

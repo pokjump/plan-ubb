@@ -128,7 +128,8 @@ struct ScheduleService {
                         weeks: weeks,
                         lessons: lessons.sorted { $0.start < $1.start },
                         fetchedAt: Date(),
-                        loadedWeekIDs: loaded)
+                        loadedWeekIDs: loaded,
+                        breadcrumb: mainPage.breadcrumb.isEmpty ? existing?.breadcrumb : mainPage.breadcrumb)
     }
 
     private static func legendEntry(for b: ParsedPage.Block, in page: ParsedPage) -> ParsedPage.LegendEntry? {

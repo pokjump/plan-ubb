@@ -15,7 +15,8 @@ The schedule is read live from the timetable web page, so what you see in the ap
 - **Menu bar item** showing the next class and room at a glance.
 - **Stays out of the Dock**: closing the window keeps the app running in the background. Open it again from the menu bar or by clicking a widget.
 - **Widgets** in small, medium, large and extra large sizes. They update at the start and end of every class and fetch fresh data on their own, even when the app is closed.
-- **Any group**: paste a link or a plan ID in Settings to follow a different timetable.
+- **Group picker**: choose your faculty, field, degree, semester and group from the same list as on the website, or paste a plan ID.
+- **Readable group names**: `Inf/S/Ist/5sem/3gr/a/SI` is shown as *Informatyka, I stopień · Semestr 5 · Grupa 3a · spec. SI*.
 
 ## Requirements
 
@@ -43,7 +44,9 @@ Then build the `PlanUBB` scheme and copy `Plan UBB.app` to `/Applications`. To a
 
 ## Choosing your timetable
 
-Open **Settings** (⌘,) and paste the address of your group's plan, for example:
+Open **Settings** (⌘,) and pick your group step by step: faculty, mode of study, field, degree, semester and group. The list is loaded live from the website, so new groups show up automatically.
+
+You can also paste the address of a plan, for example:
 
 ```
 https://plany.ubb.edu.pl/plan.php?type=0&id=146185
