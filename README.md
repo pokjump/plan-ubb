@@ -41,7 +41,13 @@ Before building, replace the team ID `YMC38X248V` with your own in:
 - `Shared/Models.swift` (`AppConfig.appGroup`)
 - `PlanUBB/PlanUBB.entitlements` and `PlanWidget/PlanWidget.entitlements`
 
-Then build the `PlanUBB` scheme and copy `Plan UBB.app` to `/Applications`. To add a widget, right click the desktop, choose **Edit Widgets** and search for **Plan UBB**.
+Then build and install with:
+
+```bash
+./scripts/install.sh
+```
+
+The script builds a release version, copies it to `/Applications` and restarts the widget service, so widgets pick up the new version right away. To add a widget, right click the desktop, choose **Edit Widgets** and search for **Plan UBB**.
 
 ## Choosing your timetable
 
