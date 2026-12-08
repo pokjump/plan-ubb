@@ -11,6 +11,7 @@ The schedule is read live from the timetable web page, so what you see in the ap
 - **Exact times**, including irregular ones like 12:35 to 14:05, plus notes such as lecturer changes and room moves.
 - **Automatic date**: opens on the current week and jumps to the next one on a free weekend.
 - **Now and Next** cards with a live countdown and a progress bar for the ongoing class.
+- **Countdowns on widgets**: minutes left until the current class ends, or until the next one starts.
 - **Week view** with one column per day, today highlighted, and a detail popover for every class.
 - **Menu bar item** showing the next class and room at a glance.
 - **Stays out of the Dock**: closing the window keeps the app running in the background. Open it again from the menu bar or by clicking a widget.
@@ -53,6 +54,10 @@ https://plany.ubb.edu.pl/plan.php?type=0&id=146185
 ```
 
 or just the number after `id=`.
+
+## Versioning
+
+The version is set automatically at build time as `1.0.N`, where `N` is the number of commits in the repository.
 
 ## How it works
 

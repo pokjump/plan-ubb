@@ -92,6 +92,20 @@ private func headerLabel(_ l: Lesson, now: Date) -> (String, Bool) {
     return (Fmt.dayTitle(l.start, now: now).uppercased(), false)
 }
 
+func minutesLeft(to target: Date) -> Text {
+    if #available(macOS 15.0, *) {
+        return Text(.currentDate, format: .offset(to: target, allowedFields: [.hour, .minute], maxFieldCount: 2, sign: .never))
+    }
+    return Text(target, style: .relative)
+}
+
+func countdownText(for l: Lesson, now: Date) -> Text? {
+    if l.isNotice { return nil }
+    if l.isOngoing(at: now) { return Text("jeszcze \(minutesLeft(to: l.end))") }
+    if l.start > now, l.start.timeIntervalSince(now) < 24 * 3600 { return Text("za \(minutesLeft(to: l.start))") }
+    return nil
+}
+
 struct SmallView: View {
     let schedule: Schedule
     let now: Date
@@ -105,13 +119,18 @@ struct SmallView: View {
                 Text(l.title).font(.headline).lineLimit(3).minimumScaleFactor(0.8)
                 Text(l.kindName).font(.caption).foregroundStyle(.secondary)
                 Spacer(minLength: 2)
-                Label(l.roomsText, systemImage: "mappin.and.ellipse").font(.caption.bold()).lineLimit(1)
-                Text(Fmt.range(l)).font(.caption.monospacedDigit())
+                HStack(spacing: 6) {
+                    Label(l.roomsText, systemImage: "mappin.and.ellipse").lineLimit(1)
+                    Text(Fmt.range(l)).monospacedDigit().foregroundStyle(.secondary)
+                }
+                .font(.caption.bold())
+                if let c = countdownText(for: l, now: now) {
+                    c.font(.callout.weight(.semibold)).foregroundStyle(ongoing ? l.color : .primary)
+                        .lineLimit(1).minimumScaleFactor(0.7)
+                }
                 if ongoing {
                     ProgressView(timerInterval: l.start...l.end, countsDown: false) { EmptyView() } currentValueLabel: { EmptyView() }
                         .tint(l.color)
-                } else if AppConfig.calendar.isDate(l.start, inSameDayAs: now) {
-                    (Text("za ") + Text(l.start, style: .relative)).font(.caption2).foregroundStyle(.secondary)
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -126,6 +145,7 @@ struct LessonRow: View {
     let lesson: Lesson
     let now: Date
     let compact: Bool
+    var showsCountdown = false
 
     var body: some View {
         let l = lesson
@@ -143,7 +163,13 @@ struct LessonRow: View {
                     .font(.caption2).foregroundStyle(.secondary).lineLimit(1)
             }
             Spacer(minLength: 0)
-            if ongoing { Text("TERAZ").font(.system(size: 8, weight: .heavy)).foregroundStyle(l.color) }
+            if showsCountdown, let c = countdownText(for: l, now: now) {
+                c.font(.caption2.weight(.semibold)).monospacedDigit()
+                    .foregroundStyle(ongoing ? l.color : .secondary)
+                    .lineLimit(1).fixedSize()
+            } else if ongoing {
+                Text("TERAZ").font(.system(size: 8, weight: .heavy)).foregroundStyle(l.color)
+            }
         }
         .fixedSize(horizontal: false, vertical: true)
         .padding(.vertical, 2).padding(.horizontal, 4)
@@ -171,7 +197,8 @@ struct DayListView: View {
                     Spacer()
                     Text("\(all.filter { !$0.isNotice }.count) zajęć").font(.caption2).foregroundStyle(.secondary)
                 }
-                ForEach(shown) { LessonRow(lesson: $0, now: now, compact: compact) }
+                let highlighted = schedule.current(at: now)?.id ?? schedule.upcoming(after: now, limit: 1).first?.id
+                ForEach(shown) { LessonRow(lesson: $0, now: now, compact: compact, showsCountdown: $0.id == highlighted) }
                 if all.count > shown.count + startIdx {
                     Text("+ \(all.count - shown.count - startIdx) więcej").font(.caption2).foregroundStyle(.secondary)
                 }
@@ -207,11 +234,12 @@ struct TwoDaysView: View {
                   let n = schedule.upcoming(after: eod, limit: 1).first else { return nil }
             return (n.start, schedule.lessons(on: n.start))
         }
+        let highlighted = schedule.current(at: now)?.id ?? schedule.upcoming(after: now, limit: 1).first?.id
         HStack(alignment: .top, spacing: 14) {
             ForEach(Array([first, second].compactMap { $0 }.enumerated()), id: \.offset) { _, d in
                 VStack(alignment: .leading, spacing: 5) {
                     Text(Fmt.dayTitle(d.day, now: now)).font(.headline)
-                    ForEach(d.lessons.prefix(7)) { LessonRow(lesson: $0, now: now, compact: false) }
+                    ForEach(d.lessons.prefix(7)) { LessonRow(lesson: $0, now: now, compact: false, showsCountdown: $0.id == highlighted) }
                     Spacer(minLength: 0)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)

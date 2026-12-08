@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
 	<key>CFBundleDevelopmentRegion</key>
-	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<string>pl</string>
 	<key>CFBundleDisplayName</key>
 	<string>Plan UBB</string>
 	<key>CFBundleExecutable</key>

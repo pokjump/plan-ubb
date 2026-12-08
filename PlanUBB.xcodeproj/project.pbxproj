@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		0850A0711FD8EAAE209B1FB1 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = AAC27ACFD49A8522EBDDB3B0 /* InfoPlist.strings */; };
 		091479336362BB525AC4D9CC /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = DDE261DE1A76DAC0A4A2084A /* Assets.xcassets */; };
 		0FF43479D9406F85AC2FDA29 /* PlanParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = A59B351C56F83991CA64FF2F /* PlanParser.swift */; };
 		1D9D2CF597F55B81DA44EFA2 /* PlanUBBApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5C31392D7F0B2BC428EAAE3 /* PlanUBBApp.swift */; };
@@ -15,6 +16,7 @@
 		37CF63F1DE001DF94FDD08EB /* GroupTree.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38BFC9DBEC66BE55A333AF9F /* GroupTree.swift */; };
 		6BE6346236BB43B652C914DF /* ScheduleStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93D59BD5AAE25C1468228020 /* ScheduleStore.swift */; };
 		6C71F1D8F505166BF6E9A855 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3D21219AC677A86BDE14794 /* Models.swift */; };
+		6F7181964579C1609B028088 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 2EC6340421370BA07BC8B5DF /* InfoPlist.strings */; };
 		7040D8904CF8DC7710F9169A /* PlanWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F95F27665ABACB8E110A4E9 /* PlanWidget.swift */; };
 		7091F893F1202F8AF88538CD /* GroupTree.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38BFC9DBEC66BE55A333AF9F /* GroupTree.swift */; };
 		7D01A666F2F7925FDD98606F /* MenuBarAndSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03D106DF9E456ADC9153597C /* MenuBarAndSettings.swift */; };
@@ -56,6 +58,8 @@
 		2EDE425A4E6399BF946138E2 /* GroupPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GroupPicker.swift; sourceTree = "<group>"; };
 		38BFC9DBEC66BE55A333AF9F /* GroupTree.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GroupTree.swift; sourceTree = "<group>"; };
 		410FFB3E8065E3F8A34F67F7 /* PlanWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = PlanWidget.entitlements; sourceTree = "<group>"; };
+		43455ED86DCEA14CFB78B8D9 /* pl */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = pl; path = pl.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		580E4D9E8D972A9C358C4F48 /* pl */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = pl; path = pl.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		60898F2F6220E6A2D8B6D6C9 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		79A5DBB8E0EB81943CC50CB3 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		93D59BD5AAE25C1468228020 /* ScheduleStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScheduleStore.swift; sourceTree = "<group>"; };
@@ -91,6 +95,7 @@
 				B5E5CC3DA55F40BA92D1E736 /* PlanUBB.entitlements */,
 				F5C31392D7F0B2BC428EAAE3 /* PlanUBBApp.swift */,
 				93D59BD5AAE25C1468228020 /* ScheduleStore.swift */,
+				2EC6340421370BA07BC8B5DF /* InfoPlist.strings */,
 			);
 			path = PlanUBB;
 			sourceTree = "<group>";
@@ -101,6 +106,7 @@
 				60898F2F6220E6A2D8B6D6C9 /* Info.plist */,
 				410FFB3E8065E3F8A34F67F7 /* PlanWidget.entitlements */,
 				1F95F27665ABACB8E110A4E9 /* PlanWidget.swift */,
+				AAC27ACFD49A8522EBDDB3B0 /* InfoPlist.strings */,
 			);
 			path = PlanWidget;
 			sourceTree = "<group>";
@@ -135,6 +141,7 @@
 				1518A75163903D9FA1BB1150 /* Sources */,
 				48D52B6CAF9137A806918E16 /* Resources */,
 				6D137B13D5EA0A67347F4AEF /* Embed Foundation Extensions */,
+				DB367A9924692B051D8AF8A1 /* Set version from commits */,
 			);
 			buildRules = (
 			);
@@ -153,6 +160,8 @@
 			buildConfigurationList = 781CCDB9298BEAC984769033 /* Build configuration list for PBXNativeTarget "PlanWidget" */;
 			buildPhases = (
 				F3B6B2AF65C130306A972E07 /* Sources */,
+				259C521E0B3A256A925AB90A /* Resources */,
+				B4EE24EB2C8C0E154EFE49E6 /* Set version from commits */,
 			);
 			buildRules = (
 			);
@@ -185,11 +194,11 @@
 				};
 			};
 			buildConfigurationList = 786179AE40E9885F942140F9 /* Build configuration list for PBXProject "PlanUBB" */;
-			developmentRegion = en;
+			developmentRegion = pl;
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				Base,
-				en,
+				pl,
 			);
 			mainGroup = 28C6BA969F7500F3EB8FD342;
 			minimizedProjectReferenceProxies = 1;
@@ -205,15 +214,67 @@
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		259C521E0B3A256A925AB90A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0850A0711FD8EAAE209B1FB1 /* InfoPlist.strings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		48D52B6CAF9137A806918E16 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 				091479336362BB525AC4D9CC /* Assets.xcassets in Resources */,
+				6F7181964579C1609B028088 /* InfoPlist.strings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		B4EE24EB2C8C0E154EFE49E6 /* Set version from commits */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"$(TARGET_BUILD_DIR)/$(INFOPLIST_PATH)",
+			);
+			name = "Set version from commits";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "if git -C \"$SRCROOT\" rev-parse >/dev/null 2>&1; then\n  N=$(git -C \"$SRCROOT\" rev-list --count HEAD)\n  P=\"$TARGET_BUILD_DIR/$INFOPLIST_PATH\"\n  /usr/libexec/PlistBuddy -c \"Set :CFBundleShortVersionString 1.0.$N\" -c \"Set :CFBundleVersion $N\" \"$P\"\nfi\n";
+		};
+		DB367A9924692B051D8AF8A1 /* Set version from commits */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"$(TARGET_BUILD_DIR)/$(INFOPLIST_PATH)",
+			);
+			name = "Set version from commits";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "if git -C \"$SRCROOT\" rev-parse >/dev/null 2>&1; then\n  N=$(git -C \"$SRCROOT\" rev-list --count HEAD)\n  P=\"$TARGET_BUILD_DIR/$INFOPLIST_PATH\"\n  /usr/libexec/PlistBuddy -c \"Set :CFBundleShortVersionString 1.0.$N\" -c \"Set :CFBundleVersion $N\" \"$P\"\nfi\n";
+		};
+/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		1518A75163903D9FA1BB1150 /* Sources */ = {
@@ -253,6 +314,25 @@
 			targetProxy = DA7742BADF68DF1F9905D2CE /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
+
+/* Begin PBXVariantGroup section */
+		2EC6340421370BA07BC8B5DF /* InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				580E4D9E8D972A9C358C4F48 /* pl */,
+			);
+			name = InfoPlist.strings;
+			sourceTree = "<group>";
+		};
+		AAC27ACFD49A8522EBDDB3B0 /* InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				43455ED86DCEA14CFB78B8D9 /* pl */,
+			);
+			name = InfoPlist.strings;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
 
 /* Begin XCBuildConfiguration section */
 		4447FF642093E59A00E3EB4C /* Release */ = {

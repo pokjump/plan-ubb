@@ -1,6 +1,7 @@
 name: PlanUBB
 options:
   bundleIdPrefix: local.planubb
+  developmentLanguage: pl
   deploymentTarget:
     macOS: "14.0"
 settings:
@@ -30,9 +31,23 @@ targets:
     info:
       path: PlanUBB/Info.plist
       properties:
+        CFBundleDevelopmentRegion: pl
+        CFBundleLocalizations: [pl]
+        CFBundleAllowMixedLocalizations: true
         CFBundleURLTypes:
           - CFBundleURLName: local.planubb.app
             CFBundleURLSchemes: [planubb]
+    postBuildScripts:
+      - name: Set version from commits
+        basedOnDependencyAnalysis: false
+        inputFiles:
+          - $(TARGET_BUILD_DIR)/$(INFOPLIST_PATH)
+        script: |
+          if git -C "$SRCROOT" rev-parse >/dev/null 2>&1; then
+            N=$(git -C "$SRCROOT" rev-list --count HEAD)
+            P="$TARGET_BUILD_DIR/$INFOPLIST_PATH"
+            /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString 1.0.$N" -c "Set :CFBundleVersion $N" "$P"
+          fi
     dependencies:
       - target: PlanWidget
   PlanWidget:
@@ -51,5 +66,17 @@ targets:
       path: PlanWidget/Info.plist
       properties:
         CFBundleDisplayName: Plan UBB
+        CFBundleDevelopmentRegion: pl
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    postBuildScripts:
+      - name: Set version from commits
+        basedOnDependencyAnalysis: false
+        inputFiles:
+          - $(TARGET_BUILD_DIR)/$(INFOPLIST_PATH)
+        script: |
+          if git -C "$SRCROOT" rev-parse >/dev/null 2>&1; then
+            N=$(git -C "$SRCROOT" rev-list --count HEAD)
+            P="$TARGET_BUILD_DIR/$INFOPLIST_PATH"
+            /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString 1.0.$N" -c "Set :CFBundleVersion $N" "$P"
+          fi
