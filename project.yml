@@ -1,0 +1,49 @@
+name: PlanUBB
+options:
+  bundleIdPrefix: local.planubb
+  deploymentTarget:
+    macOS: "14.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    DEVELOPMENT_TEAM: YMC38X248V
+    CODE_SIGN_STYLE: Manual
+    CODE_SIGN_IDENTITY: "Apple Development"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    ENABLE_HARDENED_RUNTIME: NO
+    ENABLE_USER_SCRIPT_SANDBOXING: NO
+targets:
+  PlanUBB:
+    type: application
+    platform: macOS
+    sources: [PlanUBB, Shared]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: local.planubb.app
+        PRODUCT_NAME: Plan UBB
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Plan UBB
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.education
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        CODE_SIGN_ENTITLEMENTS: PlanUBB/PlanUBB.entitlements
+    dependencies:
+      - target: PlanWidget
+  PlanWidget:
+    type: app-extension
+    platform: macOS
+    sources: [PlanWidget, Shared]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: local.planubb.app.widget
+        PRODUCT_NAME: PlanWidget
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Plan UBB
+        CODE_SIGN_ENTITLEMENTS: PlanWidget/PlanWidget.entitlements
+        SKIP_INSTALL: YES
+    info:
+      path: PlanWidget/Info.plist
+      properties:
+        CFBundleDisplayName: Plan UBB
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension

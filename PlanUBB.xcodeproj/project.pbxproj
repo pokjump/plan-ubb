@@ -1,0 +1,490 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		091479336362BB525AC4D9CC /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = DDE261DE1A76DAC0A4A2084A /* Assets.xcassets */; };
+		0FF43479D9406F85AC2FDA29 /* PlanParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = A59B351C56F83991CA64FF2F /* PlanParser.swift */; };
+		1D9D2CF597F55B81DA44EFA2 /* PlanUBBApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5C31392D7F0B2BC428EAAE3 /* PlanUBBApp.swift */; };
+		20E71044FF6C331B62DC8CAC /* PlanWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 06AB342140F71B2673ACF501 /* PlanWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		29C2029BD56941EC49A7EC6F /* ScheduleService.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE5E4E992608A37AEC9FAE7B /* ScheduleService.swift */; };
+		6BE6346236BB43B652C914DF /* ScheduleStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93D59BD5AAE25C1468228020 /* ScheduleStore.swift */; };
+		6C71F1D8F505166BF6E9A855 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3D21219AC677A86BDE14794 /* Models.swift */; };
+		7040D8904CF8DC7710F9169A /* PlanWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F95F27665ABACB8E110A4E9 /* PlanWidget.swift */; };
+		7D01A666F2F7925FDD98606F /* MenuBarAndSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03D106DF9E456ADC9153597C /* MenuBarAndSettings.swift */; };
+		B31BAC7010B33B727A7FFA75 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79A5DBB8E0EB81943CC50CB3 /* ContentView.swift */; };
+		ED9FF175AF6E3CFF32C550F9 /* PlanParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = A59B351C56F83991CA64FF2F /* PlanParser.swift */; };
+		EDD23A57116860E6C287C164 /* ScheduleService.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE5E4E992608A37AEC9FAE7B /* ScheduleService.swift */; };
+		F25303C1241665B1AEB690BF /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3D21219AC677A86BDE14794 /* Models.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		DA7742BADF68DF1F9905D2CE /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A86989DD18539FBA6C0BE72E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = D1F1D59C607E5D759CF56FD4;
+			remoteInfo = PlanWidget;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		6D137B13D5EA0A67347F4AEF /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				20E71044FF6C331B62DC8CAC /* PlanWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		03D106DF9E456ADC9153597C /* MenuBarAndSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarAndSettings.swift; sourceTree = "<group>"; };
+		06AB342140F71B2673ACF501 /* PlanWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = PlanWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		1F95F27665ABACB8E110A4E9 /* PlanWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanWidget.swift; sourceTree = "<group>"; };
+		410FFB3E8065E3F8A34F67F7 /* PlanWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = PlanWidget.entitlements; sourceTree = "<group>"; };
+		60898F2F6220E6A2D8B6D6C9 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		79A5DBB8E0EB81943CC50CB3 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		93D59BD5AAE25C1468228020 /* ScheduleStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScheduleStore.swift; sourceTree = "<group>"; };
+		A3F1A3813774889548E37065 /* PlanUBB.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PlanUBB.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A59B351C56F83991CA64FF2F /* PlanParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanParser.swift; sourceTree = "<group>"; };
+		B5E5CC3DA55F40BA92D1E736 /* PlanUBB.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = PlanUBB.entitlements; sourceTree = "<group>"; };
+		D3D21219AC677A86BDE14794 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		DDE261DE1A76DAC0A4A2084A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		EE5E4E992608A37AEC9FAE7B /* ScheduleService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScheduleService.swift; sourceTree = "<group>"; };
+		F5C31392D7F0B2BC428EAAE3 /* PlanUBBApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanUBBApp.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		28C6BA969F7500F3EB8FD342 = {
+			isa = PBXGroup;
+			children = (
+				74DA100ADF4214CFF8997300 /* PlanUBB */,
+				97BD58463BA8ECD63F35B174 /* PlanWidget */,
+				FD9564B80F80EECC0C9D8D9C /* Shared */,
+				B028786B2426D0316743DBA1 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		74DA100ADF4214CFF8997300 /* PlanUBB */ = {
+			isa = PBXGroup;
+			children = (
+				DDE261DE1A76DAC0A4A2084A /* Assets.xcassets */,
+				79A5DBB8E0EB81943CC50CB3 /* ContentView.swift */,
+				03D106DF9E456ADC9153597C /* MenuBarAndSettings.swift */,
+				B5E5CC3DA55F40BA92D1E736 /* PlanUBB.entitlements */,
+				F5C31392D7F0B2BC428EAAE3 /* PlanUBBApp.swift */,
+				93D59BD5AAE25C1468228020 /* ScheduleStore.swift */,
+			);
+			path = PlanUBB;
+			sourceTree = "<group>";
+		};
+		97BD58463BA8ECD63F35B174 /* PlanWidget */ = {
+			isa = PBXGroup;
+			children = (
+				60898F2F6220E6A2D8B6D6C9 /* Info.plist */,
+				410FFB3E8065E3F8A34F67F7 /* PlanWidget.entitlements */,
+				1F95F27665ABACB8E110A4E9 /* PlanWidget.swift */,
+			);
+			path = PlanWidget;
+			sourceTree = "<group>";
+		};
+		B028786B2426D0316743DBA1 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A3F1A3813774889548E37065 /* PlanUBB.app */,
+				06AB342140F71B2673ACF501 /* PlanWidget.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		FD9564B80F80EECC0C9D8D9C /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				D3D21219AC677A86BDE14794 /* Models.swift */,
+				A59B351C56F83991CA64FF2F /* PlanParser.swift */,
+				EE5E4E992608A37AEC9FAE7B /* ScheduleService.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		8A42ED139A29B9A498E87C91 /* PlanUBB */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E57DDA0D73D3DA8333E47194 /* Build configuration list for PBXNativeTarget "PlanUBB" */;
+			buildPhases = (
+				1518A75163903D9FA1BB1150 /* Sources */,
+				48D52B6CAF9137A806918E16 /* Resources */,
+				6D137B13D5EA0A67347F4AEF /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				58A0297D8E646995E614E6F2 /* PBXTargetDependency */,
+			);
+			name = PlanUBB;
+			packageProductDependencies = (
+			);
+			productName = PlanUBB;
+			productReference = A3F1A3813774889548E37065 /* PlanUBB.app */;
+			productType = "com.apple.product-type.application";
+		};
+		D1F1D59C607E5D759CF56FD4 /* PlanWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 781CCDB9298BEAC984769033 /* Build configuration list for PBXNativeTarget "PlanWidget" */;
+			buildPhases = (
+				F3B6B2AF65C130306A972E07 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = PlanWidget;
+			packageProductDependencies = (
+			);
+			productName = PlanWidget;
+			productReference = 06AB342140F71B2673ACF501 /* PlanWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A86989DD18539FBA6C0BE72E /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					8A42ED139A29B9A498E87C91 = {
+						DevelopmentTeam = YMC38X248V;
+						ProvisioningStyle = Manual;
+					};
+					D1F1D59C607E5D759CF56FD4 = {
+						DevelopmentTeam = YMC38X248V;
+						ProvisioningStyle = Manual;
+					};
+				};
+			};
+			buildConfigurationList = 786179AE40E9885F942140F9 /* Build configuration list for PBXProject "PlanUBB" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 28C6BA969F7500F3EB8FD342;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = B028786B2426D0316743DBA1 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				8A42ED139A29B9A498E87C91 /* PlanUBB */,
+				D1F1D59C607E5D759CF56FD4 /* PlanWidget */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		48D52B6CAF9137A806918E16 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				091479336362BB525AC4D9CC /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		1518A75163903D9FA1BB1150 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B31BAC7010B33B727A7FFA75 /* ContentView.swift in Sources */,
+				7D01A666F2F7925FDD98606F /* MenuBarAndSettings.swift in Sources */,
+				6C71F1D8F505166BF6E9A855 /* Models.swift in Sources */,
+				0FF43479D9406F85AC2FDA29 /* PlanParser.swift in Sources */,
+				1D9D2CF597F55B81DA44EFA2 /* PlanUBBApp.swift in Sources */,
+				29C2029BD56941EC49A7EC6F /* ScheduleService.swift in Sources */,
+				6BE6346236BB43B652C914DF /* ScheduleStore.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F3B6B2AF65C130306A972E07 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F25303C1241665B1AEB690BF /* Models.swift in Sources */,
+				ED9FF175AF6E3CFF32C550F9 /* PlanParser.swift in Sources */,
+				7040D8904CF8DC7710F9169A /* PlanWidget.swift in Sources */,
+				EDD23A57116860E6C287C164 /* ScheduleService.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		58A0297D8E646995E614E6F2 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = D1F1D59C607E5D759CF56FD4 /* PlanWidget */;
+			targetProxy = DA7742BADF68DF1F9905D2CE /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		4447FF642093E59A00E3EB4C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = PlanUBB/PlanUBB.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Plan UBB";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = local.planubb.app;
+				PRODUCT_NAME = "Plan UBB";
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		82E45E5554E89F10ACFEE134 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = YMC38X248V;
+				ENABLE_HARDENED_RUNTIME = NO;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		83055495C653ADD2665399C5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = YMC38X248V;
+				ENABLE_HARDENED_RUNTIME = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		B81448F982621BA8175E727D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = PlanWidget/PlanWidget.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = PlanWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Plan UBB";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = local.planubb.app.widget;
+				PRODUCT_NAME = PlanWidget;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
+		BA62F1CAF6D17F5D787E770E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = PlanUBB/PlanUBB.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Plan UBB";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = local.planubb.app;
+				PRODUCT_NAME = "Plan UBB";
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		E9413E37BC1B5C41FA49B4EB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = PlanWidget/PlanWidget.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = PlanWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Plan UBB";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = local.planubb.app.widget;
+				PRODUCT_NAME = PlanWidget;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		781CCDB9298BEAC984769033 /* Build configuration list for PBXNativeTarget "PlanWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E9413E37BC1B5C41FA49B4EB /* Debug */,
+				B81448F982621BA8175E727D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		786179AE40E9885F942140F9 /* Build configuration list for PBXProject "PlanUBB" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				83055495C653ADD2665399C5 /* Debug */,
+				82E45E5554E89F10ACFEE134 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E57DDA0D73D3DA8333E47194 /* Build configuration list for PBXNativeTarget "PlanUBB" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BA62F1CAF6D17F5D787E770E /* Debug */,
+				4447FF642093E59A00E3EB4C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = A86989DD18539FBA6C0BE72E /* Project object */;
+}
