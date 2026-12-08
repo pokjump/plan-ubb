@@ -27,6 +27,12 @@ targets:
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.education
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         CODE_SIGN_ENTITLEMENTS: PlanUBB/PlanUBB.entitlements
+    info:
+      path: PlanUBB/Info.plist
+      properties:
+        CFBundleURLTypes:
+          - CFBundleURLName: local.planubb.app
+            CFBundleURLSchemes: [planubb]
     dependencies:
       - target: PlanWidget
   PlanWidget:

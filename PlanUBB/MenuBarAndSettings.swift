@@ -21,8 +21,6 @@ struct MenuBarLabel: View {
 
 struct MenuBarView: View {
     @EnvironmentObject var store: ScheduleStore
-    @Environment(\.openWindow) private var openWindow
-
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             if let s = store.schedule, let focus = s.focusDay(at: store.now) {
@@ -45,12 +43,13 @@ struct MenuBarView: View {
             }
             Divider()
             HStack {
-                Button("Otwórz plan") {
-                    openWindow(id: "main")
-                    NSApp.activate(ignoringOtherApps: true)
-                }
+                Button("Otwórz plan") { WindowOpener.shared.showMain() }
+                    .keyboardShortcut(.defaultAction)
                 Button("Odśwież") { Task { await store.refresh() } }.disabled(store.isLoading)
                 Spacer()
+                SettingsLink { Image(systemName: "gearshape") }
+                    .simultaneousGesture(TapGesture().onEnded { NSApp.activate(ignoringOtherApps: true) })
+                    .help("Ustawienia")
                 Button("Zakończ") { NSApp.terminate(nil) }
             }
             if let s = store.schedule {

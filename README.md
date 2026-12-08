@@ -13,6 +13,7 @@ The schedule is read live from the timetable web page, so what you see in the ap
 - **Now and Next** cards with a live countdown and a progress bar for the ongoing class.
 - **Week view** with one column per day, today highlighted, and a detail popover for every class.
 - **Menu bar item** showing the next class and room at a glance.
+- **Stays out of the Dock**: closing the window keeps the app running in the background. Open it again from the menu bar or by clicking a widget.
 - **Widgets** in small, medium, large and extra large sizes. They update at the start and end of every class and fetch fresh data on their own, even when the app is closed.
 - **Any group**: paste a link or a plan ID in Settings to follow a different timetable.
 

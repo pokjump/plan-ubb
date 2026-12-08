@@ -61,6 +61,7 @@
 		DDE261DE1A76DAC0A4A2084A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		EE5E4E992608A37AEC9FAE7B /* ScheduleService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScheduleService.swift; sourceTree = "<group>"; };
 		F5C31392D7F0B2BC428EAAE3 /* PlanUBBApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanUBBApp.swift; sourceTree = "<group>"; };
+		F84E45983527750EDD1A57DD /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -79,6 +80,7 @@
 			children = (
 				DDE261DE1A76DAC0A4A2084A /* Assets.xcassets */,
 				79A5DBB8E0EB81943CC50CB3 /* ContentView.swift */,
+				F84E45983527750EDD1A57DD /* Info.plist */,
 				03D106DF9E456ADC9153597C /* MenuBarAndSettings.swift */,
 				B5E5CC3DA55F40BA92D1E736 /* PlanUBB.entitlements */,
 				F5C31392D7F0B2BC428EAAE3 /* PlanUBBApp.swift */,
@@ -250,6 +252,7 @@
 				CODE_SIGN_ENTITLEMENTS = PlanUBB/PlanUBB.entitlements;
 				COMBINE_HIDPI_IMAGES = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = PlanUBB/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Plan UBB";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -422,6 +425,7 @@
 				CODE_SIGN_ENTITLEMENTS = PlanUBB/PlanUBB.entitlements;
 				COMBINE_HIDPI_IMAGES = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = PlanUBB/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Plan UBB";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
 				LD_RUNPATH_SEARCH_PATHS = (

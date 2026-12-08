@@ -81,6 +81,7 @@ struct PlanWidgetView: View {
             }
         }
         .containerBackground(.fill.tertiary, for: .widget)
+        .widgetURL(URL(string: "planubb://open"))
     }
 }
 
