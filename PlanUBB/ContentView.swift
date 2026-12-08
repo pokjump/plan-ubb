@@ -1,4 +1,5 @@
 import SwiftUI
+import AppKit
 
 struct ContentView: View {
     @EnvironmentObject var store: ScheduleStore
@@ -57,14 +58,16 @@ struct ContentView: View {
             if let err = store.errorMessage, store.schedule != nil {
                 Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.orange).help(err)
             }
-            if store.isLoading {
-                ProgressView().controlSize(.small)
-            } else {
-                Button { Task { await store.refresh() } } label: { Image(systemName: "arrow.clockwise") }
-                    .help(store.schedule.map { "Zaktualizowano \(Fmt.stamp.string(from: $0.fetchedAt))" } ?? "Odśwież")
-            }
-            if let url = URL(string: ScheduleService.planURL(planID: AppConfig.planID, week: store.selectedWeek?.id).absoluteString) {
-                Link(destination: url) { Image(systemName: "safari") }.help("Otwórz plan na stronie UBB")
+            ControlGroup {
+                RefreshButton(isLoading: store.isLoading, fetchedAt: store.schedule?.fetchedAt) {
+                    Task { await store.refresh() }
+                }
+                Button {
+                    NSWorkspace.shared.open(ScheduleService.planURL(planID: AppConfig.planID, week: store.selectedWeek?.id))
+                } label: {
+                    Label("Otwórz na stronie", systemImage: "arrow.up.right.square")
+                }
+                .help("Otwórz ten tydzień na plany.ubb.edu.pl")
             }
         }
     }
@@ -271,5 +274,32 @@ struct LessonDetails: View {
         .padding()
         .frame(width: 320, alignment: .leading)
         .fixedSize(horizontal: false, vertical: true)
+    }
+}
+
+struct RefreshButton: View {
+    let isLoading: Bool
+    let fetchedAt: Date?
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            if #available(macOS 15.0, *) {
+                Label("Odśwież", systemImage: "arrow.clockwise")
+                    .symbolEffect(.rotate, options: .repeat(.continuous), isActive: isLoading)
+            } else if isLoading {
+                ProgressView().controlSize(.small)
+            } else {
+                Label("Odśwież", systemImage: "arrow.clockwise")
+            }
+        }
+        .disabled(isLoading)
+        .help(helpText)
+    }
+
+    private var helpText: String {
+        if isLoading { return "Pobieram plan…" }
+        guard let d = fetchedAt else { return "Odśwież plan" }
+        return "Odśwież plan (ostatnio: \(Fmt.stamp.string(from: d)))"
     }
 }
