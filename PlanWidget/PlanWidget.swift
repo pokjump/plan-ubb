@@ -45,9 +45,12 @@ struct PlanProvider: TimelineProvider {
 
     static var sample: Schedule {
         let cal = AppConfig.calendar
-        let today = cal.startOfDay(for: .now)
+        let now = Date()
+        let baseDay = cal.component(.hour, from: now) >= 15
+            ? (cal.date(byAdding: .day, value: 1, to: cal.startOfDay(for: now)) ?? cal.startOfDay(for: now))
+            : cal.startOfDay(for: now)
         func l(_ h: Int, _ m: Int, _ dur: Int, _ code: String, _ name: String, _ kind: String, _ room: String, _ t: String, _ c: String) -> Lesson {
-            let s = cal.date(byAdding: .minute, value: h * 60 + m, to: today)!
+            let s = cal.date(byAdding: .minute, value: h * 60 + m, to: baseDay)!
             return Lesson(id: code + kind, weekID: 0, start: s, end: s.addingTimeInterval(Double(dur * 60)), subjectCode: code, subjectName: name,
                           kindCode: kind, teachers: [Teacher(code: "X", name: t)], rooms: [Room(code: room)], colorHex: c)
         }
@@ -55,7 +58,7 @@ struct PlanProvider: TimelineProvider {
             l(10, 0, 135, "BD", "Big Data", "lab", "B312", "mgr inż. Karolina Górska", "#a0a0ff"),
             l(12, 35, 90, "Io", "Inżynieria oprogramowania", "wyk", "L120", "dr Łukasz Więcław", "#4ec400"),
             l(14, 15, 90, "Ed", "Eksploracja danych", "wyk", "L120", "dr inż. Ruslana Ziubina", "#4ec400"),
-        ], fetchedAt: .now)
+        ], fetchedAt: now)
     }
 }
 
@@ -151,7 +154,6 @@ struct LessonRow: View {
         let l = lesson
         let ongoing = l.isOngoing(at: now) && !l.isNotice
         HStack(alignment: .top, spacing: 6) {
-            RoundedRectangle(cornerRadius: 2).fill(l.color).frame(width: 3)
             VStack(alignment: .leading, spacing: 1) {
                 Text(Fmt.time.string(from: l.start)).font(.caption.monospacedDigit().bold())
                 Text(Fmt.time.string(from: l.end)).font(.caption2.monospacedDigit()).foregroundStyle(.secondary)
@@ -162,16 +164,22 @@ struct LessonRow: View {
                 Text(compact ? "\(l.kindName) • \(l.roomsText)" : "\(l.kindName) • \(l.roomsText) • \(l.teachersText)")
                     .font(.caption2).foregroundStyle(.secondary).lineLimit(1)
             }
-            Spacer(minLength: 0)
+            .frame(maxWidth: .infinity, alignment: .leading)
             if showsCountdown, let c = countdownText(for: l, now: now) {
                 c.font(.caption2.weight(.semibold)).monospacedDigit()
                     .foregroundStyle(ongoing ? l.color : .secondary)
-                    .lineLimit(1).fixedSize()
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
+                    .multilineTextAlignment(.trailing)
+                    .frame(maxWidth: compact ? 84 : 96, alignment: .trailing)
             } else if ongoing {
                 Text("TERAZ").font(.system(size: 8, weight: .heavy)).foregroundStyle(l.color)
             }
         }
-        .fixedSize(horizontal: false, vertical: true)
+        .padding(.leading, 9)
+        .overlay(alignment: .leading) {
+            RoundedRectangle(cornerRadius: 2).fill(l.color).frame(width: 3)
+        }
         .padding(.vertical, 2).padding(.horizontal, 4)
         .background(ongoing ? l.color.opacity(0.18) : .clear, in: RoundedRectangle(cornerRadius: 5))
         .opacity(l.end <= now ? 0.45 : 1)
@@ -209,6 +217,7 @@ struct DayListView: View {
                         .font(.caption2).foregroundStyle(.secondary).lineLimit(1)
                 }
             }
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         } else {
             Text("Brak nadchodzących zajęć").foregroundStyle(.secondary)
         }
@@ -235,15 +244,21 @@ struct TwoDaysView: View {
             return (n.start, schedule.lessons(on: n.start))
         }
         let highlighted = schedule.current(at: now)?.id ?? schedule.upcoming(after: now, limit: 1).first?.id
-        HStack(alignment: .top, spacing: 14) {
-            ForEach(Array([first, second].compactMap { $0 }.enumerated()), id: \.offset) { _, d in
-                VStack(alignment: .leading, spacing: 5) {
-                    Text(Fmt.dayTitle(d.day, now: now)).font(.headline)
-                    ForEach(d.lessons.prefix(7)) { LessonRow(lesson: $0, now: now, compact: false, showsCountdown: $0.id == highlighted) }
-                    Spacer(minLength: 0)
+        let days = [first, second].compactMap { $0 }
+        if days.isEmpty {
+            Text("Brak nadchodzących zajęć").foregroundStyle(.secondary)
+        } else {
+            HStack(alignment: .top, spacing: 14) {
+                ForEach(Array(days.enumerated()), id: \.offset) { _, d in
+                    VStack(alignment: .leading, spacing: 5) {
+                        Text(Fmt.dayTitle(d.day, now: now)).font(.headline)
+                        ForEach(d.lessons.prefix(7)) { LessonRow(lesson: $0, now: now, compact: false, showsCountdown: $0.id == highlighted) }
+                        Spacer(minLength: 0)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
                 }
-                .frame(maxWidth: .infinity, alignment: .leading)
             }
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         }
     }
 }
